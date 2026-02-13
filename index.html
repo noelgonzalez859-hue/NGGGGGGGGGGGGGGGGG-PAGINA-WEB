@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NG Coffee & Bakery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:#ffffff;
+    color:#222;
+    transition:0.4s;
+}
+
+/* MODO OSCURO */
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark .card,
+.dark .carrito{
+    background:#1e1e1e;
+}
+
+/* NAVBAR */
+nav{
+    background:#6b3e26;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.logo{
+    font-family:'Playfair Display', serif;
+    font-size:28px;
+    letter-spacing:2px;
+}
+
+/* CARRITO ICONO */
+.cart-icon{
+    position:relative;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:red;
+    color:white;
+    font-size:12px;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* HERO */
+.hero{
+    height:85vh;
+    background:linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("imagenes/coffee-brain-caffeine-neuroscincces.webp");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+/* EFECTO BRILLO DORADO */
+.hero h1{
+    font-family:'Playfair Display', serif;
+    font-size:52px;
+    background:linear-gradient(90deg,#d4af37,#fff8dc,#d4af37);
+    background-size:200% auto;
+    color:transparent;
+    -webkit-background-clip:text;
+    animation:shine 3s linear infinite;
+}
+
+@keyframes shine{
+    to{
+        background-position:200% center;
+    }
+}
+
+.productos{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:260px;
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    border-radius:12px;
+}
+
+/* BOTÓN COMPRAR */
+.btn{
+    padding:10px 18px;
+    border:none;
+    background:#d97706;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* BOTÓN ELIMINAR */
+.btn-eliminar{
+    background:red;
+    margin-left:10px;
+}
+
+/* CARRITO */
+.carrito{
+    background:#f4f4f4;
+    padding:25px;
+    margin:30px;
+    border-radius:15px;
+}
+
+/* WHATSAPP */
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    font-size:28px;
+    width:60px;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:34px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">NG Coffee</div>
+
+<div style="display:flex;gap:20px;align-items:center;">
+<div class="cart-icon" onclick="irCarrito()">
+🛒
+<div class="cart-count" id="cartCount">0</div>
+</div>
+<button onclick="toggleModo()">Modo</button>
+</div>
+</nav>
+
+<section class="hero">
+<h1>NG Coffee & Bakery</h1>
+<p style="color:white;">Haz tu pedido fácil y rápido ☕🥐</p>
+</section>
+
+<section class="productos">
+<h2>Nuestros Productos</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="imagenes/coffee-brain-caffeine-neuroscincces.webp">
+<h3>Café Premium</h3>
+<p>$3.50</p>
+<button class="btn" onclick="agregar('Café Premium',3.50)">Comprar</button>
+</div>
+
+<div class="card">
+<img src="imagenes/OIP.webp">
+<h3>Pan Artesanal</h3>
+<p>$2.00</p>
+<button class="btn" onclick="agregar('Pan Artesanal',2.00)">Comprar</button>
+</div>
+
+<div class="card">
+<img src="imagenes/NGGG.webp">
+<h3>Especial de la Casa</h3>
+<p>$4.00</p>
+<button class="btn" onclick="agregar('Especial de la Casa',4.00)">Comprar</button>
+</div>
+
+</div>
+</section>
+
+<section class="carrito" id="carrito">
+<h2>🛒 Tu Pedido</h2>
+<div id="lista"></div>
+<p><strong>Total: $<span id="total">0.00</span></strong></p>
+<button class="btn" onclick="enviarPedido()">Enviar Pedido</button>
+</section>
+
+<a href="https://wa.me/50578501962" target="_blank" class="whatsapp-float">💬</a>
+
+<script>
+
+let carrito = [];
+let total = 0;
+
+function agregar(nombre, precio){
+    carrito.push({nombre,precio});
+    total += precio;
+    actualizar();
+}
+
+function eliminar(index){
+    total -= carrito[index].precio;
+    carrito.splice(index,1);
+    actualizar();
+}
+
+function actualizar(){
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    carrito.forEach((item,index)=>{
+        lista.innerHTML += `
+        <p>
+        ${item.nombre} ($${item.precio.toFixed(2)})
+        <button class="btn btn-eliminar" onclick="eliminar(${index})">X</button>
+        </p>`;
+    });
+
+    document.getElementById("total").innerText = total.toFixed(2);
+    document.getElementById("cartCount").innerText = carrito.length;
+}
+
+function enviarPedido(){
+    if(carrito.length===0){
+        alert("Carrito vacío");
+        return;
+    }
+
+    let mensaje="Hola, quiero hacer el siguiente pedido:\n\n";
+
+    carrito.forEach(function(item){
+    mensaje += "- " + item.nombre + 
+    " ($" + item.precio.toFixed(2) + ")\n";
+});
+    mensaje += "\nTotal: $" + total.toFixed(2);
+
+    let url="https://wa.me/50578501962?text="+encodeURIComponent(mensaje);
+    window.open(url,"_blank");
+}
+
+function toggleModo(){
+    document.body.classList.toggle("dark");
+}
+
+function irCarrito(){
+    document.getElementById("carrito").scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>
